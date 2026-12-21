@@ -106,7 +106,7 @@
 
     const text =
       typeof candidate.text === "string"
-        ? candidate.text.replace(/\s+/g, " ").trim().slice(0, MAX_LENGTH)
+                ? candidate.text.replace(/[\u200B-\u200D\u2060]/g, "").replace(/\s+/g, " ").trim().slice(0, MAX_LENGTH)
         : "";
     if (!text) {
       return null;
@@ -456,7 +456,7 @@
     if (!todo) {
       return;
     }
-    const text = editDraft.replace(/\s+/g, " ").trim();
+        const text = editDraft.replace(/[\u200B-\u200D\u2060]/g, "").replace(/\s+/g, " ").trim();
 
     if (!text) {
       editError = "待办内容不能为空，写清楚一件具体的小事。";
@@ -485,7 +485,7 @@
   }
 
   function addTodo() {
-    const text = refs.input.value.replace(/\s+/g, " ").trim();
+        const text = refs.input.value.replace(/[\u200B-\u200D\u2060]/g, "").replace(/\s+/g, " ").trim();
 
     if (!text) {
       showInputError("先写下一件具体的小事，再点添加。");
